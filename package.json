@@ -1,0 +1,16 @@
+{
+  "name": "ga4-traffic-analyzer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "diagnose": "node src/cli/diagnose.js",
+    "weekly-summary": "node src/cli/weekly-summary.js",
+    "run-job": "node src/cli/run-job.js",
+    "run-batch": "node src/cli/run-batch.js",
+    "serve": "node src/cli/serve.js",
+    "test": "node --test",
+    "smoke": "./scripts/diagnose_traffic_drop.sh --source mock --comparison day_over_day && ./scripts/weekly_summary.sh --source mock",
+    "smoke-job": "./scripts/run_job.sh --job config/jobs/daily-traffic-drop.json --now 2026-03-10T00:00:00Z && ./scripts/run_job.sh --job config/jobs/weekly-summary.json --now 2026-03-10T00:00:00Z",
+    "scheduled-smoke": "./scripts/run_scheduled_jobs.sh --source mock --now 2026-03-10T00:00:00Z"
+  }
+}

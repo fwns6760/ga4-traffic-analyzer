@@ -1,0 +1,18 @@
+{
+  "jobId": "weekly-summary",
+  "kind": "weekly-summary",
+  "request": {
+    "source": "mock",
+    "comparison": "week_over_week",
+    "metrics": [
+      "sessions",
+      "users",
+      "conversions",
+      "cvr"
+    ]
+  },
+  "period": {
+    "days": 7,
+    "endOffsetDays": 1
+  }
+}

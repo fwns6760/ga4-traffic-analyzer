@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GA4 トラフィック分析</title>
+    <link rel="stylesheet" href="/src/app/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="app-nav">
+        <div class="nav-brand">
+          <p class="eyebrow">ワークスペース</p>
+          <div class="nav-title">トラフィック分析</div>
+          <p class="nav-copy">
+            最新レポート、セグメント変化、次の確認項目。
+          </p>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-label">表示</p>
+          <a class="nav-item is-active" data-nav-link href="#overview">概要</a>
+          <a class="nav-item" data-nav-link href="#signals">異常</a>
+          <a class="nav-item" data-nav-link href="#segments">セグメント</a>
+          <a class="nav-item" data-nav-link href="#operations">実行状況</a>
+          <a class="nav-item" data-nav-link href="#urls">下落 URL</a>
+          <a class="nav-item" data-nav-link href="#checks">次の確認</a>
+        </div>
+      </aside>
+
+      <div class="app-main">
+        <header class="topbar">
+          <div class="topbar-copy">
+            <p class="eyebrow">トラフィック低下分析</p>
+            <h1>概要</h1>
+            <p class="hero-text">
+              現在の比較軸、下落が大きい箇所、運用上の確認項目を 1 画面で確認します。
+            </p>
+          </div>
+          <div class="hero-meta" id="hero-meta"></div>
+        </header>
+
+        <main class="dashboard">
+        <section class="panel controls-panel" id="overview">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">比較コントロール</p>
+              <h2>比較軸を選択</h2>
+            </div>
+          </div>
+          <div class="source-toolbar">
+            <div class="comparison-switcher" id="source-switcher"></div>
+            <div class="source-status" id="source-status"></div>
+          </div>
+          <div class="comparison-switcher" id="comparison-switcher"></div>
+          <div class="period-strip" id="period-strip"></div>
+        </section>
+
+        <section class="summary-grid" id="summary-grid"></section>
+
+        <section class="panel anomaly-panel" id="signals">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">異常</p>
+              <h2>しきい値に達した変化</h2>
+            </div>
+          </div>
+          <div class="anomaly-grid" id="anomaly-grid"></div>
+        </section>
+
+        <section class="workspace-grid">
+          <section class="panel dimension-panel" id="segments">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">ディメンション別</p>
+                <h2>変化が大きいセグメント</h2>
+              </div>
+            </div>
+            <div class="tab-strip" id="dimension-tabs"></div>
+            <div class="dimension-content" id="dimension-content"></div>
+          </section>
+
+          <aside class="side-rail" id="operations">
+            <section class="panel run-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-kicker">実行状況</p>
+                  <h2>最新の定期実行</h2>
+                </div>
+              </div>
+              <div id="run-history" class="run-history"></div>
+            </section>
+            <section class="panel priority-panel" id="priority-panel"></section>
+            <section class="panel hypothesis-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-kicker">原因仮説</p>
+                  <h2>有力な原因候補</h2>
+                </div>
+              </div>
+              <div id="hypotheses-list" class="stack"></div>
+            </section>
+            <section class="panel checks-panel" id="checks">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-kicker">次の確認</p>
+                  <h2>次に確認すること</h2>
+                </div>
+              </div>
+              <ol id="next-checks" class="checks-list"></ol>
+            </section>
+          </aside>
+        </section>
+
+        <section class="panel table-panel" id="urls">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">下落 URL</p>
+              <h2>下落が大きい URL</h2>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>URL</th>
+                  <th>記事グループ</th>
+                  <th>ディレクトリ</th>
+                  <th>セッション</th>
+                  <th>ユーザー</th>
+                  <th>コンバージョン</th>
+                  <th>CVR</th>
+                  <th>優先度</th>
+                </tr>
+              </thead>
+              <tbody id="dropped-url-rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+      </div>
+    </div>
+
+    <script type="module" src="/src/app/app.js"></script>
+  </body>
+</html>

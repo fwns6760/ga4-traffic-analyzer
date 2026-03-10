@@ -1,0 +1,55 @@
+name: scheduled-reports
+
+on:
+  schedule:
+    - cron: "10 2 * * *"
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Data source override
+        required: false
+        default: mock
+        type: choice
+        options:
+          - mock
+          - ga4
+      now:
+        description: Optional ISO-8601 timestamp override
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scheduled-reports
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      GA4_SOURCE: ${{ inputs.source || vars.GA4_SOURCE || 'mock' }}
+      GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID || secrets.GA4_PROPERTY_ID }}
+      GA4_ACCOUNT_ID: ${{ vars.GA4_ACCOUNT_ID || secrets.GA4_ACCOUNT_ID }}
+      GA4_CLIENT_EMAIL: ${{ vars.GA4_CLIENT_EMAIL || secrets.GA4_CLIENT_EMAIL }}
+      GA4_PRIVATE_KEY: ${{ secrets.GA4_PRIVATE_KEY }}
+      GA4_CREDENTIALS_JSON: ${{ secrets.GA4_CREDENTIALS_JSON }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run scheduled profiles
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--source "$GA4_SOURCE")
+          if [ -n "${{ inputs.now }}" ]; then
+            args+=(--now "${{ inputs.now }}")
+          fi
+          ./scripts/run_scheduled_jobs.sh "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scheduled-reports-output
+          path: output/runs/

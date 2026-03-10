@@ -1,0 +1,11 @@
+{
+  "batchId": "scheduled-default",
+  "jobs": [
+    {
+      "profilePath": "../jobs/daily-traffic-drop.json"
+    },
+    {
+      "profilePath": "../jobs/weekly-summary.json"
+    }
+  ]
+}

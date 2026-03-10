@@ -1,0 +1,18 @@
+{
+  "jobId": "daily-traffic-drop",
+  "kind": "diagnose",
+  "request": {
+    "source": "mock",
+    "comparison": "day_over_day",
+    "metrics": [
+      "sessions",
+      "users",
+      "conversions",
+      "cvr"
+    ]
+  },
+  "period": {
+    "days": 7,
+    "endOffsetDays": 1
+  }
+}
